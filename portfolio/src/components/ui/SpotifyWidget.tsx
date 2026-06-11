@@ -33,9 +33,11 @@ export function SpotifyWidget() {
     return () => clearInterval(interval);
   }, []);
 
-  if (!data || !data.title) {
-    return null; // Don't render if there's an error or no data
+  if (!data) {
+    return null; // Still loading
   }
+
+  const isActuallyPlaying = data.isPlaying && data.title;
 
   return (
     <a
@@ -48,9 +50,9 @@ export function SpotifyWidget() {
         {data.albumImageUrl ? (
           <motion.img
             src={data.albumImageUrl}
-            alt={data.album}
+            alt={data.album || "Album cover"}
             className="h-full w-full object-cover"
-            animate={{ rotate: data.isPlaying ? 360 : 0 }}
+            animate={{ rotate: isActuallyPlaying ? 360 : 0 }}
             transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
           />
         ) : (
@@ -65,7 +67,7 @@ export function SpotifyWidget() {
 
       <div className="flex flex-col max-w-[150px] sm:max-w-[200px]">
         <div className="flex items-center gap-2">
-          {data.isPlaying && (
+          {isActuallyPlaying && (
             <span className="flex h-3 items-end gap-0.5">
               <motion.span className="w-0.5 bg-primary" animate={{ height: ["4px", "12px", "4px"] }} transition={{ repeat: Infinity, duration: 1, ease: "easeInOut", delay: 0 }} />
               <motion.span className="w-0.5 bg-primary" animate={{ height: ["4px", "12px", "4px"] }} transition={{ repeat: Infinity, duration: 1, ease: "easeInOut", delay: 0.2 }} />
@@ -73,11 +75,15 @@ export function SpotifyWidget() {
             </span>
           )}
           <span className="text-xs font-semibold text-primary">
-            {data.isPlaying ? "Now Playing" : "Recently Played"}
+            {isActuallyPlaying ? "Now Playing" : (data.title ? "Recently Played" : "Spotify")}
           </span>
         </div>
-        <span className="truncate text-sm font-bold text-foreground">{data.title}</span>
-        <span className="truncate text-xs text-muted-foreground">{data.artist}</span>
+        <span className="truncate text-sm font-bold text-foreground">
+          {data.title || "Not Playing"}
+        </span>
+        <span className="truncate text-xs text-muted-foreground">
+          {data.artist || "Connected via Last.fm"}
+        </span>
       </div>
     </a>
   );
