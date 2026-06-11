@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: "Portfolio of Vansh Kumar, an AI Engineer, Machine Learning Enthusiast, and Builder. Showcasing projects in Deep Learning, RAG, RL, and more.",
 };
 
+import AIChatbot from "@/components/AIChatbot";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,7 +29,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <AIChatbot />
+      </body>
     </html>
   );
 }

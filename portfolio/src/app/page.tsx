@@ -2,6 +2,14 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
 
 import About from "@/components/sections/About";
+import ExperienceTimeline from "@/components/sections/ExperienceTimeline";
+import SkillsGalaxy from "@/components/sections/SkillsGalaxy";
+import ProjectShowcase from "@/components/sections/ProjectShowcase";
+import LiveHealth from "@/components/sections/LiveHealth";
+import StatsDashboard from "@/components/sections/StatsDashboard";
+import GithubIntelligence from "@/components/sections/GithubIntelligence";
+import Certifications from "@/components/sections/Certifications";
+import RecruiterPitch from "@/components/sections/RecruiterPitch";
 
 export default function Home() {
   return (
@@ -9,9 +17,15 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      {/* 
+      <ExperienceTimeline />
       <SkillsGalaxy />
       <ProjectShowcase />
+      <LiveHealth />
+      <StatsDashboard />
+      <GithubIntelligence />
+      <Certifications />
+      <RecruiterPitch />
+      {/* 
       <AiLab />
       <ExperienceTimeline />
       <StatsDashboard />

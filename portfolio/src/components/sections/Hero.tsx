@@ -17,28 +17,29 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="inline-flex items-center rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-sm font-medium text-primary mb-8 backdrop-blur-sm"
         >
-          <span>🚀 7th Semester DTU Student & AI Builder</span>
+          <span>My Portfolio !</span>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter max-w-4xl"
+          className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter max-w-4xl leading-tight"
         >
-          Building <span className="text-primary">Intelligent</span> Systems That Solve Real Problems
+          Hi, I'm <span className="text-primary">Vansh</span>.
         </motion.h1>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 text-xl text-muted-foreground max-w-2xl font-light"
+          className="mt-6 text-lg md:text-xl text-muted-foreground max-w-3xl font-light space-y-4 text-left md:text-center"
         >
-          AI Engineer | Machine Learning Enthusiast | Builder
-          <br className="hidden md:block mt-2" />
-          I turn complex data into smart, scalable applications. Let's build the future, no fluff attached.
-        </motion.p>
+          <p>
+            I'm a Civil Engineering student at DTU who discovered a passion for AI, Machine Learning, and software development. What started with learning Python has grown into building projects in Computer Vision, Reinforcement Learning, and AI-powered applications.
+          </p>
+          
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
