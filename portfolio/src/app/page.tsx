@@ -10,6 +10,9 @@ import StatsDashboard from "@/components/sections/StatsDashboard";
 import GithubIntelligence from "@/components/sections/GithubIntelligence";
 import Certifications from "@/components/sections/Certifications";
 import RecruiterPitch from "@/components/sections/RecruiterPitch";
+import VisitorMap from "@/components/sections/VisitorMap";
+import ContactMe from "@/components/sections/ContactMe";
+import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -25,6 +28,9 @@ export default function Home() {
       <GithubIntelligence />
       <Certifications />
       <RecruiterPitch />
+      <VisitorMap />
+      <ContactMe />
+      <Footer />
       {/* 
       <AiLab />
       <ExperienceTimeline />
